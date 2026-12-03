@@ -446,3 +446,14 @@ ol.steps .sd { font-size: 14px; color: var(--muted); }
   body { background: #fff; }
   .block { page-break-inside: avoid; }
 }
+
+/* ---------- 메인: 기능별 실습 프롬프트 ---------- */
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.feat { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.feat-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; padding-right: 64px; }
+.feat .fn { background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+.feat .ft { font-weight: 700; font-size: 14.5px; color: var(--navy); }
+.feat .fs { font-size: 13px; color: var(--muted); }
+.feat .fs::before { content: "· "; }
+.feat pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: "D2Coding", "Consolas", "Malgun Gothic", monospace; font-size: 13.5px; line-height: 1.8; color: #263248; }
+.feat .copy-btn { top: 12px; right: 12px; }

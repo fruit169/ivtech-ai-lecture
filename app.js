@@ -39,6 +39,25 @@ function renderIndex() {
     )
     .join("");
 
+  /* 기능별 실습 프롬프트 */
+  const feat = d.기능실습 || [];
+  const fsec = document.getElementById("기능섹션");
+  if (fsec) {
+    if (!feat.length) fsec.style.display = "none";
+    else {
+      document.getElementById("기능목록").innerHTML = feat
+        .map(
+          (f) => `<div class="feat">
+            <div class="feat-head"><span class="fn">${esc(f.번호)}</span><span class="ft">${esc(f.기능)}</span><span class="fs">${esc(f.제목)}</span></div>
+            <pre>${esc(f.내용)}</pre>
+            <button class="copy-btn" data-copy="${encodeURIComponent(f.내용)}">복사</button>
+          </div>`
+        )
+        .join("");
+      bindCopyButtons();
+    }
+  }
+
   /* 실습 사이트 */
   renderLinkSection("사이트섹션", "사이트목록", d.사이트, (s) => ({
     ico: s.아이콘 || "🔗",
